@@ -12,6 +12,8 @@ Static HTML, published via GitHub Pages at `lenslog.codeshrew.com`.
 
 - `support/`, `changelog/`, `404.html`
 - `site.css`, `site.js`: shared by every page. Colors match the app's `IrisPalette.swift`.
+  Pages link them with `?v=2`. Raise the number on every page when you change them, so
+  returning visitors don't get the new page with the old styles.
 
 ## Beta button
 
