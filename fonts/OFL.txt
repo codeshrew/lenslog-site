@@ -1,10 +1,12 @@
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
 Copyright 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono)
+Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This license applies to the font files in this directory (gf-*.woff2),
 which are web-optimized builds of the families above as served by Google
-Fonts, redistributed unmodified here.
+Fonts, redistributed unmodified here, and to numbers.woff2, which is Nunito
+ExtraBold cut down to the ten digits.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

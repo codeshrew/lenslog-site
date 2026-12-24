@@ -10,10 +10,5 @@ notice is at [`fonts/OFL.txt`](fonts/OFL.txt).
   Authors (https://github.com/ateliertriay/bricolage)
 - **Instrument Sans** — Copyright 2022 The Instrument Sans Project Authors
   (https://github.com/Instrument/instrument-sans)
-- **Spline Sans Mono** — Copyright 2022 The Spline Sans Mono Project Authors
-  (https://github.com/SorkinType/SplineSansMono)
-
-## devices.css (MIT License)
-
-`vendor/devices.min.css` is used under the MIT License; its copyright and
-permission notice is preserved in the file's header.
+- **Nunito** (the ten digits only) — Copyright 2014 The Nunito Project Authors
+  (https://github.com/googlefonts/nunito)

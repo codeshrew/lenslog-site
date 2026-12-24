@@ -1,17 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-beta="closed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LensLog — the contact lens tracker that keeps count</title>
-<meta name="description" content="LensLog keeps count of your contact lenses — days on this pair, lenses left in the box, prescriptions and exams. Private by design: no account, no analytics, no server.">
+<title>LensLog, the contact lens tracker that keeps count</title>
+<meta name="description" content="LensLog counts the days on your contact lenses, the lenses left in the box, and the time left on your prescription. No account, no analytics, no server.">
 <link rel="canonical" href="https://lenslog.codeshrew.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="LensLog — how old is this pair?">
-<meta property="og:description" content="The contact lens tracker that keeps count — privately, on your iPhone. No account, no analytics, no server.">
-<meta property="og:url" content="https://lenslog.codeshrew.com/">
-<meta property="og:image" content="https://lenslog.codeshrew.com/img/dark-today.png">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D161D">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -19,426 +13,109 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/gf-02.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/gf-04.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/gf-06.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/light-today.png" as="image" media="(prefers-color-scheme: light)">
-<link rel="preload" href="/img/dark-today.png" as="image" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/vendor/devices.min.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LensLog: how old is this pair?">
+<meta property="og:description" content="A contact lens tracker for iPhone that names the night your pair comes out. No account, no analytics, no server.">
+<meta property="og:url" content="https://lenslog.codeshrew.com/">
+<meta property="og:image" content="https://lenslog.codeshrew.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "LensLog",
-  "operatingSystem": "iOS",
-  "applicationCategory": "HealthApplication",
-  "description": "A private contact lens tracker: replacement countdowns, lens inventory, prescriptions and exams — all on your device.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Stefan Liedle" },
-  "url": "https://lenslog.codeshrew.com/"
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LensLog","operatingSystem":"iOS","applicationCategory":"HealthApplication","description":"A private contact lens tracker: replacement dates, lens supply, prescriptions and backups, all on your own devices.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Stefan Liedle"},"url":"https://lenslog.codeshrew.com/"}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<nav class="site" aria-label="Site">
-  <div class="wrap">
-    <a class="wordmark" href="/">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/>
-        <circle cx="20" cy="20" r="8.5" fill="#3A6B8A"/>
-        <circle cx="20" cy="20" r="3.6" fill="#101B22"/>
-        <circle cx="17.2" cy="17" r="1.7" fill="#fff"/>
-      </svg>
-      LensLog
-    </a>
-    <div class="links">
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-    </div>
-  </div>
-</nav>
+<nav class="site" aria-label="Site"><div class="wrap">
+  <a class="wordmark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/><circle class="iris" cx="20" cy="20" r="8.5"/><circle cx="20" cy="20" r="3.6" fill="#07090B"/><circle cx="17.2" cy="17" r="1.7" fill="#fff"/></svg>LensLog</a>
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
+</div></nav>
 
 <main id="main">
 <header class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow rise">Contact lens tracker · iPhone</p>
-      <h1 class="rise d1">How old is<br>this <em>pair?</em></h1>
-      <p class="lede rise d2">LensLog keeps the count you can’t — days on the pair you’re
-      wearing, lenses left in the box, prescriptions, exams. It can nudge you
-      when a pair is due, so two weeks doesn’t quietly become six.</p>
-      <div class="cta-row rise d3">
-        <a class="btn" href="https://testflight.apple.com/join/zjFceAw4" target="_blank" rel="noopener">Join the TestFlight beta</a>
-        <a class="alt" href="/privacy/">Read the privacy policy</a>
-        <a class="alt" href="/changelog/">What’s new</a>
-      </div>
-      <p class="fineprint rise d4">FREE BETA · TESTFLIGHT · NO LENSLOG ACCOUNT</p>
-    </div>
-
-    <div class="phone-hero rise d2" aria-label="LensLog's Today screen: a drawn eye showing Day 5 of 14, 9 days left">
-      <div class="phone-scale">
-        <div class="device device-iphone-14-pro">
-          <div class="device-frame">
-            <picture>
-              <source srcset="/img/dark-today.png" media="(prefers-color-scheme: dark)">
-              <img class="device-screen" src="/img/light-today.png" width="810" height="1761"
-                   alt="LensLog Today screen — an illustrated eye whose iris shows the current pair on Day 5 of 14"
-                   fetchpriority="high">
-            </picture>
-          </div>
-          <div class="device-stripe"></div>
-          <div class="device-header"></div>
-          <div class="device-sensors"></div>
-          <div class="device-btns"></div>
-          <div class="device-power"></div>
-        </div>
-      </div>
-    </div>
+  <div class="copy">
+    <h1>How old is<br>this pair?</h1>
+    <p class="lede">LensLog counts the days on your contact lenses and names the night they come out. It also knows what’s left in the box and when your prescription ends.</p>
+    <a class="btn when-open" href="https://testflight.apple.com/join/zjFceAw4">Join the TestFlight beta</a>
+    <a class="btn when-closed" href="/support/#beta">Ask for a beta spot</a>
+    <p class="note when-open">Free on iPhone through Apple’s TestFlight. No LensLog account.</p>
+    <p class="note when-closed">Free on iPhone through Apple’s TestFlight. The beta isn’t taking new testers right now.</p>
+  </div>
+  <div class="field">
+    <div class="phone" id="hero-phone"><img src="/img/app/today-blue.webp" width="640" height="1391" fetchpriority="high" alt="LensLog’s Today screen: a drawn eye with a 5 in the pupil, Day 5 of 14, take them out Saturday night, January 2"></div>
+    <div class="irises needs-js"><p id="iris-label">Pick your iris. The app takes its color from your eye, and so does this page.</p><div role="group" aria-labelledby="iris-label" id="irises"></div></div>
   </div>
 </header>
 
-<section class="features">
-  <div class="wrap">
-    <h2 class="h2 reveal">Everything on the prescription card. And the stuff that isn’t.</h2>
-    <p class="sub reveal">Four counts every lens wearer keeps in their head. LensLog keeps them for you.</p>
-
-    <div class="feature reveal">
-      <div class="feature-copy">
-        <span class="rx-label">WEAR</span>
-        <h3>A countdown for every pair</h3>
-        <p>Day 1 is the day you open them. The countdown runs on the calendar —
-        the way replacement actually works — and can remind you before a pair
-        is due.</p>
-      </div>
-      <div class="phone-hero">
-        <div class="phone-scale feature-phone">
-          <div class="device device-iphone-14-pro">
-            <div class="device-frame">
-              <picture>
-          <source srcset="/img/dark-today.png" media="(prefers-color-scheme: dark)">
-          <img class="device-screen" src="/img/light-today.png" width="810" height="1761" alt="Today screen: the drawn eye showing Day 5 of 14, 9 days left on this pair" loading="lazy">
-        </picture>
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip reveal">
-      <div class="feature-copy">
-        <span class="rx-label">SUPPLY</span>
-        <h3>Boxes that count themselves</h3>
-        <p>Logging a change draws a lens from stock, per eye. “How many are
-        left?” is a glance, with a heads-up before you run low and before a
-        box expires.</p>
-      </div>
-      <div class="phone-hero">
-        <div class="phone-scale feature-phone">
-          <div class="device device-iphone-14-pro">
-            <div class="device-frame">
-              <picture>
-          <source srcset="/img/dark-inventory.png" media="(prefers-color-scheme: dark)">
-          <img class="device-screen" src="/img/light-inventory.png" width="810" height="1761" alt="Inventory screen: boxes drawn as blister packs, 15 of 24 lenses left per eye, about 7 months of supply" loading="lazy">
-        </picture>
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature reveal">
-      <div class="feature-copy">
-        <span class="rx-label">RX</span>
-        <h3>Your prescriptions, in one place</h3>
-        <p>Contacts and glasses Rx side by side, with exams and your eye doctor
-        attached — and a countdown to each expiry, so renewal never sneaks up
-        on you.</p>
-      </div>
-      <div class="phone-hero">
-        <div class="phone-scale feature-phone">
-          <div class="device device-iphone-14-pro">
-            <div class="device-frame">
-              <picture>
-          <source srcset="/img/dark-rx.png" media="(prefers-color-scheme: dark)">
-          <img class="device-screen" src="/img/light-rx.png" width="810" height="1761" alt="Vision screen: contacts and glasses prescriptions with exam-to-expiry countdowns" loading="lazy">
-        </picture>
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip reveal">
-      <div class="feature-copy">
-        <span class="rx-label">HISTORY</span>
-        <h3>Your whole lens life</h3>
-        <p>A timeline of changes, incidents, and notes. Import years of old
-        logs; export everything as JSON whenever you want. It’s your data.</p>
-      </div>
-      <div class="phone-hero">
-        <div class="phone-scale feature-phone">
-          <div class="device device-iphone-14-pro">
-            <div class="device-frame">
-              <picture>
-          <source srcset="/img/dark-timeline.png" media="(prefers-color-scheme: dark)">
-          <img class="device-screen" src="/img/light-timeline.png" width="810" height="1761" alt="Timeline screen: a history of lens changes every two weeks" loading="lazy">
-        </picture>
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="pair"><div class="wrap">
+  <div class="eye" id="eye"><svg viewBox="0 0 300 300" role="img" aria-label="A drawn eye with the day in its pupil"><defs><clipPath id="u1c"><circle cx="150" cy="150" r="148" /></clipPath><clipPath id="u1k"><circle cx="150" cy="150" r="103.008" /></clipPath><radialGradient id="u1s" gradientUnits="userSpaceOnUse" cx="126.32" cy="120.4" r="183.52"><stop offset="0.081" stop-color="#FFFFFF"/><stop offset="0.54" stop-color="#EDEDED"/><stop offset="1" stop-color="#F7E8E6"/></radialGradient><radialGradient id="u1i" gradientUnits="userSpaceOnUse" cx="150" cy="150" r="88.8"><stop offset="0" stop-color="#7194ab"/><stop offset="0.5" stop-color="#3A6B8A"/><stop offset="1" stop-color="#294b61"/></radialGradient><radialGradient id="u1p" gradientUnits="userSpaceOnUse" cx="150" cy="150" r="35.52"><stop offset="0" stop-color="#0F0F0F"/><stop offset="1" stop-color="#000000"/></radialGradient><radialGradient id="u1o" gradientUnits="userSpaceOnUse" cx="137.639" cy="133.519" r="118.459"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="1" stop-color="#00C0E8" stop-opacity="0.12"/></radialGradient><linearGradient id="u1l" x1="0" x2="0" y1="2" y2="298" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ddb18b"/><stop offset="0.5" stop-color="#c59c78"/><stop offset="1" stop-color="#ddb18b"/></linearGradient><linearGradient id="u1h" gradientUnits="userSpaceOnUse" x1="69.654" y1="65.533" x2="177.812" y2="129.398"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><filter id="u1b1" filterUnits="userSpaceOnUse" x="-27.599999999999994" y="-27.599999999999994" width="355.2" height="355.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.92"/></filter><filter id="u1b2" filterUnits="userSpaceOnUse" x="-27.599999999999994" y="-27.599999999999994" width="355.2" height="355.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.92"/></filter><filter id="u1b3" filterUnits="userSpaceOnUse" x="-27.599999999999994" y="-27.599999999999994" width="355.2" height="355.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.184"/></filter><filter id="u1b4" filterUnits="userSpaceOnUse" x="-27.599999999999994" y="-27.599999999999994" width="355.2" height="355.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.605"/></filter><filter id="u1b5" filterUnits="userSpaceOnUse" x="-27.599999999999994" y="-27.599999999999994" width="355.2" height="355.2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.15"/></filter></defs><circle cx="150" cy="150" r="148" fill="url(#u1s)"/><circle cx="150" cy="150" r="139.12" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="8.88" filter="url(#u1b1)"/><circle cx="150" cy="150" r="88.8" fill="url(#u1i)"/><path d="M150 137.568L150 68.304" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M151.623 137.674L160.663 69.003" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M153.218 137.992L171.144 71.088" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M154.758 138.514L181.264 74.523" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M156.216 139.234L190.848 79.249" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M157.568 140.137L199.733 85.186" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M158.791 141.209L207.768 92.232" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M159.863 142.432L214.814 100.267" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M160.766 143.784L220.751 109.152" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M161.486 145.242L225.477 118.736" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M162.008 146.782L228.912 128.856" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M162.326 148.377L230.997 139.337" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M162.432 150L231.696 150" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M162.326 151.623L230.997 160.663" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M162.008 153.218L228.912 171.144" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M161.486 154.758L225.477 181.264" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M160.766 156.216L220.751 190.848" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M159.863 157.568L214.814 199.733" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M158.791 158.791L207.768 207.768" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M157.568 159.863L199.733 214.814" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M156.216 160.766L190.848 220.751" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M154.758 161.486L181.264 225.477" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M153.218 162.008L171.144 228.912" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M151.623 162.326L160.663 230.997" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M150 162.432L150 231.696" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M148.377 162.326L139.337 230.997" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M146.782 162.008L128.856 228.912" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M145.242 161.486L118.736 225.477" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M143.784 160.766L109.152 220.751" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M142.432 159.863L100.267 214.814" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M141.209 158.791L92.232 207.768" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M140.137 157.568L85.186 199.733" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M139.234 156.216L79.249 190.848" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M138.514 154.758L74.523 181.264" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M137.992 153.218L71.088 171.144" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M137.674 151.623L69.003 160.663" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M137.568 150L68.304 150" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M137.674 148.377L69.003 139.337" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M137.992 146.782L71.088 128.856" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M138.514 145.242L74.523 118.736" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M139.234 143.784L79.249 109.152" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M140.137 142.432L85.186 100.267" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M141.209 141.209L92.232 92.232" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M142.432 140.137L100.267 85.186" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M143.784 139.234L109.152 79.249" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M145.242 138.514L118.736 74.523" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><path d="M146.782 137.992L128.856 71.088" stroke="#000" stroke-opacity="0.1" stroke-width="2.131"/><path d="M148.377 137.674L139.337 69.003" stroke="#000" stroke-opacity="0.04" stroke-width="2.131"/><circle cx="150" cy="150" r="77.256" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="23.088"/><circle cx="150" cy="150" r="77.256" fill="none" stroke-width="23.088" stroke-linecap="round" stroke-dasharray="173.362 533.955" transform="rotate(-90 150 150)" stroke="#4e7a96" stroke-opacity=".7" filter="url(#u1b2)"/><circle cx="150" cy="150" r="77.256" fill="none" stroke-width="23.088" stroke-linecap="round" stroke-dasharray="173.362 533.955" transform="rotate(-90 150 150)" stroke="#7194ab"/><circle cx="150" cy="150" r="88.8" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3.552"/><circle cx="150" cy="150" r="35.52" fill="url(#u1p)"/><text x="150" y="165.522" font-family="ui-rounded,LensLogNumbers,system-ui" font-weight="700" font-size="44.045" fill="#fff" fill-opacity=".92" text-anchor="middle">5</text><circle cx="121.584" cy="118.032" r="10.656" fill="#fff" fill-opacity="0.85" filter="url(#u1b3)"/><g clip-path="url(#u1k)"><circle cx="150" cy="150" r="103.008" fill="url(#u1o)"/><circle cx="150" cy="150" r="98.888" fill="none" stroke="#00C0E8" stroke-opacity=".3" stroke-width="6.18" filter="url(#u1b4)"/><circle cx="150" cy="150" r="103.008" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.575"/><ellipse cx="123.733" cy="97.466" rx="54.079" ry="31.932" fill="url(#u1h)" filter="url(#u1b5)"/></g><g clip-path="url(#u1c)" fill="url(#u1l)"><path d="M-42.4 150Q150 -25.824 342.4 150V-146H-42.4Z"/><path d="M-42.4 150Q150 373.776 342.4 150V446H-42.4Z"/></g></svg></div>
+  <div>
+    <h2>One pair, start to finish</h2>
+    <p class="intro">Day 1 is the day you open them. The count follows the calendar, so a day in glasses still counts.<span class="needs-js"> Slide through a pair’s life.</span></p>
+    <p class="now" id="now" aria-live="polite"><b>Day 5 of 14</b><span>Take them out Saturday night, January 2.</span></p>
+    <div class="days" id="days" aria-hidden="true"><span class="on">S<i></i></span><span class="on">M<i></i></span><span class="on">T<i></i></span><span class="on">W<i></i></span><span class="on today">T<i></i></span><span class="">F<i></i></span><span class="">S<i></i></span><span class="">S<i></i></span><span class="">M<i></i></span><span class="">T<i></i></span><span class="">W<i></i></span><span class="">T<i></i></span><span class="">F<i></i></span><span class="last">S<i></i></span><span class="over">S<i></i></span><span class="over">M<i></i></span><span class="over">T<i></i></span></div>
+    <div class="needs-js"><label class="vh" for="day">Day of the pair</label><input id="day" type="range" min="1" max="17" value="5"></div>
+    <p class="note">The last evening can come with a reminder, and widgets keep the count on your Home Screen and Lock Screen.</p>
   </div>
+</div></section>
+
+<section class="three">
+  <h2>Quick to log, easy to look back on</h2>
+  <ul>
+    <li><h3>Log a change on one screen</h3><p>Tap an eye to leave it in. LensLog takes the lenses from your box and says when the next change is due.</p><div class="phone cut"><img src="/img/app/log.webp" width="640" height="1391" alt="Log a change: both eyes selected, Put in a fresh pair, Day 1 is today, next change January 6" loading="lazy"></div></li>
+    <li><h3>See how long each pair lasted</h3><p>A pair is one ribbon across the days it lived. It turns red where it ran over, with your notes and incidents in between.</p><div class="phone cut"><img src="/img/app/timeline.webp" width="640" height="1391" alt="Timeline: five weeks of dates with a ribbon for each pair, the last one amber on its last day and red on the day it ran over" loading="lazy"></div></li>
+    <li><h3>Know when you’ll run out</h3><p>Left and right are counted separately. LensLog gives you a date, and says so when a box or prescription ends first.</p><div class="phone cut"><img src="/img/app/inventory.webp" width="640" height="1391" alt="Inventory: enough until August 1, reorder before July 27, with the lenses left in a left and a right box" loading="lazy"></div></li>
+  </ul>
 </section>
 
-<section class="learn">
-  <div class="wrap">
-    <div>
-      <h2 class="h2 reveal">New to prescriptions?</h2>
-      <p class="reveal">The Understand screen walks you through every value on your card —
-      sphere, cylinder, base curve — in plain language, with interactive
-      explorers you can poke at. No prescription required: explore a sample
-      card first, and see your own numbers explained once you add them.</p>
-      <p class="sample-line reveal">OD <b>−2.50</b> · BC <b>8.6</b> · DIA <b>14.2</b> — tap any value to learn what it means.</p>
-    </div>
-    <div class="phone-hero reveal">
-        <div class="phone-scale feature-phone">
-          <div class="device device-iphone-14-pro">
-            <div class="device-frame">
-              <picture>
-        <source srcset="/img/dark-education.png" media="(prefers-color-scheme: dark)">
-        <img class="device-screen" src="/img/light-education.png" width="810" height="1761" alt="Understand screen: an interactive walkthrough explaining sphere, base curve, and diameter in plain language" loading="lazy">
-      </picture>
-            </div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
+<section class="split rx"><div class="wrap">
+  <div class="txt">
+    <h2>Your prescription, in plain words</h2>
+    <p>Contacts and glasses sit together, with exam dates and your eye doctor.<span class="needs-js"> Tap any value to see what it means.</span></p>
+    <table><caption class="vh">A sample contact lens prescription</caption><thead><tr><td></td><th scope="col">SPH</th><th scope="col">CYL</th><th scope="col">BC</th><th scope="col">DIA</th></tr></thead><tbody><tr><th scope="row">Right<small>OD</small></th><td><button type="button" data-term="SPH" aria-pressed="true" aria-label="Right SPH, −2.25">−2.25</button></td><td><button type="button" data-term="CYL" aria-pressed="false" aria-label="Right CYL, none">–</button></td><td><button type="button" data-term="BC" aria-pressed="false" aria-label="Right BC, 8.6">8.6</button></td><td><button type="button" data-term="DIA" aria-pressed="false" aria-label="Right DIA, 14.2">14.2</button></td></tr><tr><th scope="row">Left<small>OS</small></th><td><button type="button" data-term="SPH" aria-pressed="false" aria-label="Left SPH, −2.50">−2.50</button></td><td><button type="button" data-term="CYL" aria-pressed="false" aria-label="Left CYL, none">–</button></td><td><button type="button" data-term="BC" aria-pressed="false" aria-label="Left BC, 8.6">8.6</button></td><td><button type="button" data-term="DIA" aria-pressed="false" aria-label="Left DIA, 14.2">14.2</button></td></tr></tbody></table>
+    <p class="means" id="means" aria-live="polite"><b>Sphere, −2.25</b><span>Your main power. A minus number means you’re nearsighted: near is clear, far is blurry.</span></p>
   </div>
-</section>
+  <div class="phone cut"><img src="/img/app/vision.webp" width="640" height="1391" alt="Vision: a contacts prescription good to July 27, 2027, with the sphere explained under the table, and glasses below" loading="lazy"></div>
+</div></section>
 
-<section class="yours">
-  <div class="wrap">
-    <div>
-      <h2 class="h2 reveal">Make it yours</h2>
-      <p class="reveal">The eye on your Today screen is drawn, not stock — so it can look like
-      <em>your</em> eye. Set the iris, eyelid, and glasses to a favorite preset —
-      or dial in <em>any</em> color with the full picker, right in the app.</p>
-      <p class="swatch-name reveal" id="eye-caption" aria-live="polite">Blue eyes</p>
-      <div class="eye-dots reveal" id="eye-dots" role="tablist" aria-label="Example eye looks"></div>
-      <p class="eye-hint reveal">Auto-playing — swipe the phone or tap a dot to explore.</p>
-    </div>
-    <div class="phone-hero reveal" id="eye-stage" tabindex="0" role="group"
-         aria-label="Example eye looks — use the left and right arrow keys to change">
-      <div class="phone-scale">
-        <div class="device device-iphone-14-pro">
-          <div class="device-frame">
-            <picture id="variant-picture">
-              <source id="variant-dark" srcset="/img/variants/dark-blue.png" media="(prefers-color-scheme: dark)">
-              <img id="variant-img" class="device-screen" src="/img/variants/light-blue.png" width="810" height="1761"
-                   alt="LensLog Today screen with blue eyes" loading="lazy">
-            </picture>
-          </div>
-          <div class="device-stripe"></div>
-          <div class="device-header"></div>
-          <div class="device-sensors"></div>
-          <div class="device-btns"></div>
-          <div class="device-power"></div>
-        </div>
-      </div>
-    </div>
+<section class="split keep"><div class="wrap">
+  <div class="phone cut"><img src="/img/app/backups.webp" width="640" height="1391" alt="Backups: the newest is from December 24 on this iPhone, with a Back up now button and a list of four backups by date" loading="lazy"></div>
+  <div class="txt">
+    <h2>Years of history, backed up</h2>
+    <dl>
+      <div><dt>It backs itself up</dt><dd>When something has changed, LensLog saves a backup by itself, every 7 days unless you pick another schedule. It’s kept on your iPhone, and in iCloud Drive if you use it.</dd></div>
+      <div><dt>You see what’s inside first</dt><dd>Open any backup to compare it with what’s on your phone. Nothing changes until you say so.</dd></div>
+      <div><dt>A restore can be undone</dt><dd>A copy of how things were is saved before every restore.</dd></div>
+      <div><dt>It’s yours to take</dt><dd>Export everything as one file whenever you want.</dd></div>
+    </dl>
   </div>
-</section>
+</div></section>
 
-<section class="privacy">
-  <div class="wrap">
-    <h2 class="reveal"><span>No account. No analytics.</span><span>No server.</span></h2>
-    <p class="reveal">LensLog can’t see your data. It lives on your iPhone and — if you turn on
-    sync — in your own private iCloud, where we can’t see it. The app collects
-    nothing about you, and there’s nothing to sign up for.</p>
-    <p class="receipts reveal">ON-DEVICE DATABASE · PRIVATE ICLOUD SYNC · ZERO THIRD-PARTY SDKS</p>
-    <a class="policy reveal" href="/privacy/">Read the full privacy policy →</a>
-  </div>
+<section class="priv"><div class="wrap">
+  <h2><span>No account.</span> <span>No analytics.</span> <span>No server.</span></h2>
+  <div><p>LensLog can’t see your data. It lives on your iPhone and, if you turn on sync, in your own private iCloud, where we can’t see it. The app collects nothing about you.</p>
+  <p><a href="/privacy/">Read the privacy policy</a></p></div>
+</div></section>
+
+<section class="end">
+  <h2>Start with the pair you’re wearing</h2>
+  <a class="btn when-open" href="https://testflight.apple.com/join/zjFceAw4">Join the TestFlight beta</a>
+    <a class="btn when-closed" href="/support/#beta">Ask for a beta spot</a>
+  <p class="note when-open">Free on iPhone through Apple’s TestFlight. No LensLog account.</p>
+    <p class="note when-closed">Free on iPhone through Apple’s TestFlight. The beta isn’t taking new testers right now.</p>
 </section>
 </main>
-
-<footer class="site">
-  <div class="wrap">
-    <div>
-      <div>© 2026 Stefan Liedle · codeshrew — built by a contact-lens wearer with 19 years of logs.</div>
-      <p class="disclaimer">LensLog is a tracking tool, not medical advice. Always
-      follow the wear and replacement schedule your eye care professional
-      prescribes.</p>
-      <p class="disclaimer">Apple, iPhone, iCloud, and TestFlight are trademarks
-      of Apple Inc. Screenshots show sample data.</p>
-    </div>
-    <div>
-      <a href="/changelog/">Changelog</a> ·
-      <a href="/privacy/">Privacy policy</a> ·
-      <a href="/support/">Support</a> ·
-      <a href="/support/" data-mail="" data-mail-text>contact</a>
-    </div>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>© 2026 Stefan Liedle, codeshrew. Built by a contact lens wearer with 19 years of logs.</p>
+    <p>LensLog is a tracking tool, not medical advice. Always follow the wear and replacement schedule your eye care professional prescribes. Reminders can be delayed or missed by your phone, so don’t rely on them alone.</p>
+    <p>Apple, iPhone, iCloud and TestFlight are trademarks of Apple Inc. Screens show sample data.</p>
   </div>
-</footer>
-
-<script>
-/* Assemble the contact address client-side so it isn't scraped from the HTML. */
-(function () {
-  var addr = ["lenslog", "codeshrew.com"].join("@");
-  document.querySelectorAll("a[data-mail]").forEach(function (a) {
-    a.href = "mailto:" + addr + (a.getAttribute("data-mail") || "");
-    if (a.hasAttribute("data-mail-text")) a.textContent = addr;
-  });
-})();
-
-/* "Make it yours" carousel: auto-advancing / swipeable crossfade through a few
-   example eyes, ending on a screenshot of the actual color picker — so the set
-   reads as "any color", not "pick one of these six". The picker slide is only
-   shown once its image exists (probed at load), so the strip degrades cleanly
-   to the six eye examples if it's missing. */
-(function () {
-  var darkSrc = document.getElementById("variant-dark");
-  var img = document.getElementById("variant-img");
-  var caption = document.getElementById("eye-caption");
-  var dotsEl = document.getElementById("eye-dots");
-  var stage = document.getElementById("eye-stage");
-  if (!img || !stage) return;
-
-  var slides = [
-    { v: "blue",       label: "Blue eyes" },
-    { v: "hazel",      label: "Hazel eyes" },
-    { v: "amber",      label: "Amber eyes" },
-    { v: "green",      label: "Green eyes" },
-    { v: "brown",      label: "Brown eyes" },
-    { v: "dark-brown", label: "Dark brown eyes" },
-    { v: "customizer", label: "Any color — the full picker", custom: true }
-  ];
-  // custom = the picker screenshot (/img/{scheme}-customizer.png);
-  // the rest are the pre-rendered eye variants (/img/variants/{scheme}-{v}.png).
-  function path(s, scheme) {
-    return s.custom ? "/img/" + scheme + "-customizer.png"
-                    : "/img/variants/" + scheme + "-" + s.v + ".png";
-  }
-  var darkMode = matchMedia("(prefers-color-scheme: dark)");
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  var scheme = darkMode.matches ? "dark" : "light";
-  var idx = 0, timer = null;
-
-  function show(i, instant) {
-    idx = (i % slides.length + slides.length) % slides.length;
-    var s = slides[idx];
-    img.classList.add("swapping");
-    var apply = function () {
-      darkSrc.srcset = path(s, "dark");
-      img.src = path(s, "light");
-      img.alt = s.custom
-        ? "LensLog’s eye customizer — preset swatches and a full color picker for iris, eyelid and glasses"
-        : "LensLog Today screen with " + s.label.toLowerCase();
-      img.addEventListener("load", function onload() {
-        img.removeEventListener("load", onload);
-        img.classList.remove("swapping");
-      });
-      setTimeout(function () { img.classList.remove("swapping"); }, 300);
-    };
-    setTimeout(apply, instant ? 0 : 110);
-    if (caption) caption.textContent = s.label;
-    Array.prototype.forEach.call(dotsEl.children, function (d, i2) {
-      d.setAttribute("aria-selected", String(i2 === idx));
-    });
-  }
-
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function start() { if (reduce.matches) return; stop(); timer = setInterval(function () { show(idx + 1); }, 2600); }
-
-  function build() {
-    slides.forEach(function (s, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("role", "tab");
-      b.setAttribute("aria-label", s.custom ? "Show the color picker" : "Show " + s.label);
-      b.addEventListener("click", function () { show(i); start(); });
-      dotsEl.appendChild(b);
-    });
-    show(0, true);
-    start();
-
-    // Preload the off-screen variants for snappy crossfades.
-    (window.requestIdleCallback || setTimeout)(function () {
-      slides.forEach(function (s) { new Image().src = path(s, scheme); });
-    });
-  }
-
-  // Pause while the reader is interacting; resume after.
-  stage.addEventListener("mouseenter", stop);
-  stage.addEventListener("mouseleave", start);
-  stage.addEventListener("focus", stop);
-  stage.addEventListener("blur", start);
-  stage.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight") { show(idx + 1); start(); e.preventDefault(); }
-    else if (e.key === "ArrowLeft") { show(idx - 1); start(); e.preventDefault(); }
-  });
-  var sx = null;
-  stage.addEventListener("pointerdown", function (e) { sx = e.clientX; stop(); });
-  stage.addEventListener("pointerup", function (e) {
-    if (sx === null) return;
-    var dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
-    start();
-  });
-  stage.addEventListener("pointercancel", function () { sx = null; start(); });
-
-  // Only include the picker slide once its screenshot exists.
-  var probe = new Image();
-  probe.onload = build;
-  probe.onerror = function () {
-    slides = slides.filter(function (s) { return !s.custom; });
-    build();
-  };
-  probe.src = path({ custom: true }, scheme);
-})();
-
-/* Scroll reveals (content is fully visible without JS; see site.css). */
-(function () {
-  if (!("IntersectionObserver" in window) ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-})();
-</script>
-
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/support/" data-mail>Email</a></div>
+</div></footer>
+<script src="/site.js"></script>
 </body>
 </html>

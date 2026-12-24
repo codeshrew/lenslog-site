@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-beta="closed">
 <head>
-<title>Page not found — LensLog</title>
-<meta name="description" content="There's nothing at this address.">
-<link rel="canonical" href="https://lenslog.codeshrew.com/404.html">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found, LensLog</title>
+<meta name="description" content="There's nothing at this address.">
+<link rel="canonical" href="https://lenslog.codeshrew.com/404.html">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D161D">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -18,45 +18,29 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="site" aria-label="Site">
-  <div class="wrap">
-    <a class="wordmark" href="/">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/>
-        <circle cx="20" cy="20" r="8.5" fill="#3A6B8A"/>
-        <circle cx="20" cy="20" r="3.6" fill="#101B22"/>
-        <circle cx="17.2" cy="17" r="1.7" fill="#fff"/>
-      </svg>
-      LensLog
-    </a>
-    <div class="links"><a href="/privacy/">Privacy</a> <a href="/support/">Support</a></div>
-  </div>
-</nav>
-
+<nav class="site" aria-label="Site"><div class="wrap">
+  <a class="wordmark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/><circle class="iris" cx="20" cy="20" r="8.5"/><circle cx="20" cy="20" r="3.6" fill="#07090B"/><circle cx="17.2" cy="17" r="1.7" fill="#fff"/></svg>LensLog</a>
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
+</div></nav>
 <main id="main" class="prose">
 <h1>That page blinked away</h1>
-<p>There’s nothing at this address. The whole site is three pages — one of
-these is probably what you wanted:</p>
+<p>There’s nothing at this address. One of these is
+probably what you wanted:</p>
 <ul>
-  <li><a href="/">Home</a> — what LensLog is</li>
+  <li><a href="/">Home</a></li>
+  <li><a href="/changelog/">What’s new</a></li>
   <li><a href="/privacy/">Privacy policy</a></li>
   <li><a href="/support/">Support &amp; beta invites</a></li>
 </ul>
 </main>
-<footer class="site">
-  <div class="wrap">
-    <div>© 2026 Stefan Liedle · codeshrew</div>
-    <div><a href="/">Home</a> · <a href="/privacy/">Privacy policy</a> · <a href="/support/">Support</a></div>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>© 2026 Stefan Liedle, codeshrew. Built by a contact lens wearer with 19 years of logs.</p>
+    <p>LensLog is a tracking tool, not medical advice. Always follow the wear and replacement schedule your eye care professional prescribes. Reminders can be delayed or missed by your phone, so don’t rely on them alone.</p>
+    <p>Apple, iPhone, iCloud and TestFlight are trademarks of Apple Inc.</p>
   </div>
-</footer>
-<script>
-(function () {
-  var addr = ["lenslog", "codeshrew.com"].join("@");
-  document.querySelectorAll("a[data-mail]").forEach(function (a) {
-    a.href = "mailto:" + addr + (a.getAttribute("data-mail") || "");
-    if (a.hasAttribute("data-mail-text")) a.textContent = addr;
-  });
-})();
-</script>
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/support/" data-mail>Email</a></div>
+</div></footer>
+<script src="/site.js"></script>
 </body>
 </html>

@@ -10,7 +10,23 @@ Static HTML, published via GitHub Pages at `lenslog.codeshrew.com`.
   `docs/legal/privacy-policy.md` in the app repo; regenerate the body with
   pandoc when the policy changes)
 
+- `support/`, `changelog/`, `404.html`
+- `site.css`, `site.js`: shared by every page. Colors match the app's `IrisPalette.swift`.
+
+## Beta button
+
+Each page starts with `<html data-beta="closed">`. Change it to `open` on every page
+when the public TestFlight link takes new testers again.
+
+## Screens
+
+`img/app/*.webp` are real captures of the app, light appearance, made-up sample data
+only, resized to 640 px wide. The originals are in the app repo: `today-blue`,
+`timeline`, `inventory` and `vision` from `docs/marketing/screenshots/6.9-inch/`, the
+other seven from `docs/marketing/screenshots/website/`. They share one date (December 24,
+Day 5 of 14), and the words on the page match it, so retake them as a set.
+
 ## License
 
-Not open source — see [LICENSE](LICENSE). Third-party fonts and CSS are
+Not open source — see [LICENSE](LICENSE). Third-party fonts are
 under their own licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

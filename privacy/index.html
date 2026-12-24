@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-beta="closed">
 <head>
-<title>Privacy Policy — LensLog</title>
-<meta name="description" content="LensLog collects nothing. Your data stays on your device and in your own private iCloud.">
-<link rel="canonical" href="https://lenslog.codeshrew.com/privacy/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy, LensLog</title>
+<meta name="description" content="LensLog collects nothing. Your data stays on your device and in your own private iCloud.">
+<link rel="canonical" href="https://lenslog.codeshrew.com/privacy/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D161D">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -18,25 +18,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="site" aria-label="Site">
-  <div class="wrap">
-    <a class="wordmark" href="/">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/>
-        <circle cx="20" cy="20" r="8.5" fill="#3A6B8A"/>
-        <circle cx="20" cy="20" r="3.6" fill="#101B22"/>
-        <circle cx="17.2" cy="17" r="1.7" fill="#fff"/>
-      </svg>
-      LensLog
-    </a>
-    <div class="links"><a href="/support/">Support</a></div>
-  </div>
-</nav>
-
+<nav class="site" aria-label="Site"><div class="wrap">
+  <a class="wordmark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/><circle class="iris" cx="20" cy="20" r="8.5"/><circle cx="20" cy="20" r="3.6" fill="#07090B"/><circle cx="17.2" cy="17" r="1.7" fill="#fff"/></svg>LensLog</a>
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
+</div></nav>
 <main id="main" class="prose">
 <h1 id="lenslog-privacy-policy">LensLog Privacy Policy</h1>
 <p><strong>Effective date:</strong> June 27, 2026 <strong>Last
-updated:</strong> July 2, 2026 <strong>Developer:</strong> Stefan Liedle
+updated:</strong> December 24, 2026 <strong>Developer:</strong> Stefan Liedle
 (“codeshrew”, “we”, “us”) <strong>Contact:</strong>
 lenslog@codeshrew.com</p>
 <h2 id="the-short-version">The short version</h2>
@@ -57,6 +46,11 @@ stored:</p>
 (SwiftData); and</li>
 <li><strong>Optionally, in your own private iCloud account</strong>
 (Apple’s CloudKit private database), if you enable iCloud sync.</li>
+<li><strong>In backup files</strong>. LensLog saves copies of what you’ve
+entered as files on your iPhone. When iCloud Drive is available to the app,
+it saves the same files in the LensLog folder of your own iCloud Drive. By default it does this every 7 days. You can
+change how often, or turn it off, in Settings, and you can make a backup
+yourself at any time. We can’t open or see these files.</li>
 </ul>
 <p>Your private iCloud database is managed by Apple and locked behind
 your Apple Account. <strong>We have no access to it whatsoever</strong>
@@ -105,7 +99,9 @@ back up/export it on device.</li>
 <li><strong>Deletion</strong> — delete an entry to remove it, or delete
 the app to remove its on-device data. To remove synced data, delete
 LensLog data from your iCloud account in your device’s iCloud/Apple
-Account settings.</li>
+Account settings. Backup files in iCloud Drive stay there
+until you delete them, even after you delete the app. You’ll find them in the
+Files app.</li>
 <li><strong>GDPR/CCPA rights</strong> — to the extent they apply, you
 have rights to access, correct, delete, and port your data. Because we
 never receive or store it, you exercise these directly on your device
@@ -127,13 +123,19 @@ counts for the site (page-view and visitor totals only — never
 identities, IP addresses, or anything about you individually). Because
 the site does not track visitors, it does not respond to “Do Not Track”
 signals — there is nothing to turn off.</li>
-<li><strong>Email and beta invites</strong> — if you email us (for
-example to request a TestFlight invite), we receive your email address
-and message and use them only to respond and send the invite. Ask and
-we’ll delete the thread. TestFlight itself (beta installs, feedback, and
-crash reports you choose to send) is operated by Apple under Apple’s
-terms; crash and feedback data reaches us anonymized through Apple,
-never directly from your device.</li>
+<li><strong>Email, bug reports, and beta invites</strong>. If you email
+us (for example to request a TestFlight invite), we receive your email
+address and message and use them only to respond and send the invite. The
+app’s <strong>“Report a problem”</strong> button opens a pre-filled draft in
+<em>your</em> mail app that you review and send yourself. It includes basic
+technical details: the app version, device model, iOS version, language and
+region, time zone, whether Low Power Mode is on, when iCloud last synced, and
+recent iCloud sync errors. It includes none of the lens or prescription
+information you’ve entered, and it reaches us only if you choose to send it.
+Ask and we’ll delete the thread. TestFlight (beta installs, feedback, and
+crash reports you choose to send) is operated by Apple under Apple’s terms;
+crash and feedback data reaches us anonymized through Apple, never directly
+from your device.</li>
 </ul>
 <h2 id="childrens-privacy">Children’s privacy</h2>
 <p>LensLog is not directed to children and does not knowingly collect
@@ -151,20 +153,14 @@ before taking effect.</p>
 <p>Stefan Liedle — lenslog@codeshrew.com</p>
 
 </main>
-<footer class="site">
-  <div class="wrap">
-    <div>© 2026 Stefan Liedle · codeshrew</div>
-    <div><a href="/">Home</a> · <a href="/changelog/">Changelog</a> · <a href="/privacy/">Privacy policy</a> · <a href="/support/">Support</a></div>
+<footer class="site"><div class="wrap">
+  <div>
+    <p>© 2026 Stefan Liedle, codeshrew. Built by a contact lens wearer with 19 years of logs.</p>
+    <p>LensLog is a tracking tool, not medical advice. Always follow the wear and replacement schedule your eye care professional prescribes. Reminders can be delayed or missed by your phone, so don’t rely on them alone.</p>
+    <p>Apple, iPhone, iCloud and TestFlight are trademarks of Apple Inc.</p>
   </div>
-</footer>
-<script>
-(function () {
-  var addr = ["lenslog", "codeshrew.com"].join("@");
-  document.querySelectorAll("a[data-mail]").forEach(function (a) {
-    a.href = "mailto:" + addr + (a.getAttribute("data-mail") || "");
-    if (a.hasAttribute("data-mail-text")) a.textContent = addr;
-  });
-})();
-</script>
+  <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy policy</a><a href="/support/" data-mail>Email</a></div>
+</div></footer>
+<script src="/site.js"></script>
 </body>
 </html>
