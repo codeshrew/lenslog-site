@@ -8,13 +8,13 @@
 <link rel="canonical" href="https://lenslog.codeshrew.com/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F1">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D161D">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/gf-02.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/gf-04.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LensLog: how old is this pair?">
 <meta property="og:description" content="A contact lens tracker for iPhone that names the night your pair comes out. No account, no ads, no tracking.">
@@ -30,23 +30,32 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site" aria-label="Site"><div class="wrap">
-  <a class="wordmark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="outline" d="M2 20 Q 20 2 38 20 Q 20 38 2 20 Z" fill="none" stroke-width="2.6"/><circle class="iris" cx="20" cy="20" r="8.5"/><circle cx="20" cy="20" r="3.6" fill="#07090B"/><circle cx="17.2" cy="17" r="1.7" fill="#fff"/></svg>LensLog</a>
+  <a class="wordmark" href="/"><img src="/img/app-icon.webp" width="34" height="34" alt=""><span>LensLog</span></a>
   <div class="links"><a href="/changelog/">What’s new</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></div>
 </div></nav>
 
 <main id="main">
 <header class="hero">
-  <div class="copy">
-    <h1>How old is<br>this pair?</h1>
-    <p class="lede">LensLog counts the days on your contact lenses and names the night they come out. It also knows what’s left in the box and when your prescription ends.</p>
-    <a class="btn when-open" href="https://testflight.apple.com/join/zjFceAw4">Join the TestFlight beta</a>
-    <a class="btn when-closed" href="/support/#beta">Ask for a beta spot</a>
-    <p class="note when-open">Free on iPhone through Apple’s TestFlight. No LensLog account.</p>
-    <p class="note when-closed">Free on iPhone through Apple’s TestFlight. The beta isn’t taking new testers right now.</p>
+  <div class="stage">
+    <svg class="fibers" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#fff"><path stroke-opacity=".1" stroke-width="3" d="M750 520L1700 520M749 533L1696 616M748 546L1683 711M745 559L1663 805M741 571L1634 896M736 583L1597 985M730 595L1553 1070M723 606L1501 1151M715 616L1443 1227M706 626L1378 1298M696 635L1307 1363M686 643L1231 1421M675 650L1150 1473M663 656L1065 1517M651 661L976 1554M639 665L885 1583M626 668L791 1603M613 669L696 1616M600 670L600 1620M587 669L504 1616M574 668L409 1603M561 665L315 1583M549 661L224 1554M537 656L135 1517M525 650L50 1473M514 643L-31 1421M504 635L-107 1363M494 626L-178 1298M485 616L-243 1227M477 606L-301 1151M470 595L-353 1070M464 583L-397 985M459 571L-434 896M455 559L-463 805M452 546L-483 711M451 533L-496 616M450 520L-500 520M451 507L-496 424M452 494L-483 329M455 481L-463 235M459 469L-434 144M464 457L-397 55M470 445L-353 -30M477 434L-301 -111M485 424L-243 -187M494 414L-178 -258M504 405L-107 -323M514 397L-31 -381M525 390L50 -433M537 384L135 -477M549 379L224 -514M561 375L315 -543M574 372L409 -563M587 371L504 -576M600 370L600 -580M613 371L696 -576M626 372L791 -563M639 375L885 -543M651 379L976 -514M663 384L1065 -477M675 390L1150 -433M686 397L1231 -381M696 405L1307 -323M706 414L1378 -258M715 424L1443 -187M723 434L1501 -111M730 445L1553 -30M736 457L1597 55M741 469L1634 144M745 481L1663 235M748 494L1683 329M749 507L1696 424"/><path stroke-opacity=".07" stroke-width="2" d="M750 527L1219 547M749 540L1215 601M746 552L1205 654M743 565L1191 706M739 577L1173 757M733 589L1150 806M727 601L1123 853M719 611L1092 897M711 621L1057 939M701 631L1019 977M691 639L977 1012M681 647L933 1043M669 653L886 1070M657 659L837 1093M645 663L786 1111M632 666L734 1125M620 669L681 1135M607 670L627 1139M593 670L573 1139M580 669L519 1135M568 666L466 1125M555 663L414 1111M543 659L363 1093M531 653L314 1070M519 647L267 1043M509 639L223 1012M499 631L181 977M489 621L143 939M481 611L108 897M473 601L77 853M467 589L50 806M461 577L27 757M457 565L9 706M454 552L-5 654M451 540L-15 601M450 527L-19 547M450 513L-19 493M451 500L-15 439M454 488L-5 386M457 475L9 334M461 463L27 283M467 451L50 234M473 439L77 187M481 429L108 143M489 419L143 101M499 409L181 63M509 401L223 28M519 393L267 -3M531 387L314 -30M543 381L363 -53M555 377L414 -71M568 374L466 -85M580 371L519 -95M593 370L573 -99M607 370L627 -99M620 371L681 -95M632 374L734 -85M645 377L786 -71M657 381L837 -53M669 387L886 -30M681 393L933 -3M691 401L977 28M701 409L1019 63M711 419L1057 101M719 429L1092 143M727 439L1123 187M733 451L1150 234M739 463L1173 283M743 475L1191 334M746 488L1205 386M749 500L1215 439M750 513L1219 493"/><circle cx="600" cy="520" r="430" stroke-opacity=".12" stroke-width="70"/></g></svg>
+    <div class="shots">
+      <div class="phone far" aria-hidden="true"><img src="/img/app/log.webp" width="640" height="1391" alt=""></div>
+      <div class="phone near" aria-hidden="true"><img src="/img/app/timeline.webp" width="640" height="1391" alt=""></div>
+      <div class="phone main" id="hero-phone"><img src="/img/app/today-blue.webp" width="640" height="1391" fetchpriority="high" alt="LensLog’s Today screen: a drawn eye with a 5 in the pupil, Day 5 of 14, take them out Saturday night, January 2"></div>
+      <div class="phone near" aria-hidden="true"><img src="/img/app/inventory.webp" width="640" height="1391" alt=""></div>
+      <div class="phone far" aria-hidden="true"><img src="/img/app/vision.webp" width="640" height="1391" alt=""></div>
+    </div>
   </div>
-  <div class="field">
-    <div class="phone" id="hero-phone"><img src="/img/app/today-blue.webp" width="640" height="1391" fetchpriority="high" alt="LensLog’s Today screen: a drawn eye with a 5 in the pupil, Day 5 of 14, take them out Saturday night, January 2"></div>
-    <div class="irises needs-js"><p id="iris-label">Pick your iris. The app takes its color from your eye, and so does this page.</p><div role="group" aria-labelledby="iris-label" id="irises"></div></div>
+  <div class="irises needs-js"><p id="iris-label">Pick your iris</p><div role="group" aria-labelledby="iris-label" id="irises"></div></div>
+  <div class="copy">
+    <h1>How old is <span class="nb">this pair?</span></h1>
+    <div class="get">
+      <a class="btn when-open" href="https://testflight.apple.com/join/zjFceAw4">Join the TestFlight beta</a>
+      <a class="btn when-closed" href="/support/#beta">Ask for a beta spot</a>
+      <p class="note when-open">Free on iPhone through Apple’s TestFlight. No LensLog account.</p>
+      <p class="note when-closed">Free on iPhone through Apple’s TestFlight. The beta isn’t taking new testers right now.</p>
+    </div>
+    <p class="lede">LensLog counts the days on your contact lenses and names the night they come out. It also knows what’s left in the box and when your prescription ends.</p>
   </div>
 </header>
 
