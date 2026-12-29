@@ -13,16 +13,20 @@ if($('eye')){
 // In the app the eye, skin and glasses colors are set one by one, to any color.
 const IRIS=[['Blue','blue','#3A6B8A','#3A6B8A','#698FA6','#5D869F','#DBAD85','medium-light'],['Hazel','hazel','#7D6233','#7D6233','#9C8864','#947E58','#D7BD96','medium-light'],['Amber','amber','#9A5E1F','#9A5E1F','#B28555','#AC7B47','#EFE6D8','cream'],['Green','green','#5B7245','#5B7245','#829472','#798B66','#825C43','tan'],['Brown','brown','#6B4226','#6B4226','#A08674','#86644D','#A07E56','medium'],['Dark brown','dark-brown','#4A2C1A','#4A2C1A','#9A897F','#6B5243','#604134','deep']];
 const dark=matchMedia('(prefers-color-scheme: dark)');
-let pick=0,day=5;
+// The app's skin tones (EyeballView.lidPresets).
+const SKIN=[['Cream','#EFE6D8'],['Light','#F7EAD0'],['Medium-light','#D7BD96'],['Medium','#A07E56'],['Tan','#825C43'],['Deep','#604134']];
+let pick=0,skin=IRIS[0][6],day=5;
 
 const now=()=>{const over=day-14,last='Saturday night, January 2.';
  return over>0?[`${over} day${over>1?'s':''} over`,'They were due out '+last,'var(--bad)']:over==0?['Last day','Take them out Saturday night. Fresh ones Sunday.','var(--warn)']:[`Day ${day} of 14`,'Take them out '+last,'']};
 const draw=()=>{
  const c=IRIS[pick],d=dark.matches,s=document.documentElement.style,[big,small,tone]=now();
  s.setProperty('--iris',c[2]);s.setProperty('--acc',c[d?4:3]);s.setProperty('--fill',c[d?5:2]);
- $('irises').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pick));
+ $('irises').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pick&&skin==IRIS[i][6]));
+ $('mix-eye').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pick));
+ $('mix-skin').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',skin==SKIN[i][1]));
  const h=$('hero-phone').querySelector('img');h.src=h.getAttribute('src').replace(/today-.*(?=\.webp)/,`today-${c[1]}`);
- $('eye').innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="A drawn eye with ${day} in its pupil">${eye(150,150,296,{iris:c[2],lid:c[6],num:day,prog:day/14,state:day>14?'over':day==14?'last':'ok'})}</svg>`;
+ $('eye').innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="A drawn eye with ${day} in its pupil">${eye(150,150,296,{iris:c[2],lid:skin,num:day,prog:day/14,state:day>14?'over':day==14?'last':'ok'})}</svg>`;
  const n=$('now');n.firstElementChild.textContent=big;n.firstElementChild.style.color=tone;n.lastElementChild.textContent=small;
  [...$('days').children].forEach((e,i)=>{const k=i+1;e.className=[k<=day&&'on',k==day&&'today',k==14&&'last',k>14&&'over'].filter(Boolean).join(' ')});
  $('day').setAttribute('aria-valuetext',big+'. '+small);
@@ -51,8 +55,10 @@ const eye=(cx,cy,S,o)=>{ // LensEye/EyeView.swift and EyeShapes.swift, step for 
   if(on)g+=`<g clip-path="url(#${a}k)">`+c(k,`fill="url(#${a}o)"`)+c(k*.96,`fill="none" stroke="#00C0E8" stroke-opacity=".3" stroke-width="${f(k*.06)}" filter="url(#${a}b4)"`)+c(k,`fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${f(k*.025)}"`)+`<ellipse cx="${f(hx+k*.525)}" cy="${f(hy+k*.31)}" rx="${f(k*.525)}" ry="${f(k*.31)}" fill="url(#${a}h)" filter="url(#${a}b5)"/></g>`;
   if(lids)g+=`<g clip-path="url(#${a}c)" fill="url(#${a}l)"><path d="M${f(cx-X)} ${cy}Q${cx} ${f(cu)} ${f(cx+X)} ${cy}V${f(cy-S)}H${f(cx-X)}Z"/><path d="M${f(cx-X)} ${cy}Q${cx} ${f(cl)} ${f(cx+X)} ${cy}V${f(cy+S)}H${f(cx-X)}Z"/></g>`;
   return g};
-$('irises').innerHTML=IRIS.map((c,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${c[0]} eye, ${c[7]} skin" data-i="${i}"><i style="--c:${c[2]}"></i></button>`).join('');
-$('irises').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.i;draw()}});
+$('irises').innerHTML=IRIS.map((c,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${c[0]} eye, ${c[7]} skin" data-i="${i}"><i style="--c:${c[2]};--l:${c[6]}"></i></button>`).join('');
+$('irises').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.i;skin=IRIS[pick][6];draw()}});
+const row=(id,list,set)=>{const g=$(id);g.insertAdjacentHTML('beforeend',list.map((c,i)=>`<button type="button" aria-pressed="false" aria-label="${c[0]}" data-i="${i}"><i style="--c:${c[c.length>2?2:1]}"></i></button>`).join(''));g.addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(+b.dataset.i);draw()}})};
+row('mix-eye',IRIS,i=>pick=i);row('mix-skin',SKIN,i=>skin=SKIN[i][1]);
 $('day').addEventListener('input',e=>{day=+e.target.value;draw()});
 dark.addEventListener('change',draw);
 day=+$('day').value;draw();
