@@ -70,8 +70,8 @@ footer.site a{color:var(--ink);text-decoration:none;display:inline-flex;align-it
 .shots .far{width:calc(var(--p)*.74);margin-top:calc(var(--p)*.28);z-index:1}
 .shots .near:nth-child(2){margin-right:calc(var(--p)*-.1)}.shots .near:nth-child(4){margin-left:calc(var(--p)*-.1)}
 .shots .far:nth-child(1){margin-right:calc(var(--p)*-.1)}.shots .far:nth-child(5){margin-left:calc(var(--p)*-.1)}
-.irises{position:relative;z-index:4;display:grid;grid-template-columns:106px 276px;align-items:center;gap:10px;width:426px;margin:-30px auto 0;padding:7px 12px 7px 22px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 28px #0a141c33}
-.irises p{font-weight:600;font-size:16px;white-space:nowrap}
+.irises{position:relative;z-index:4;display:grid;grid-template-columns:auto 276px;align-items:center;gap:18px;width:fit-content;margin:-30px auto 0;padding:7px 12px 7px 22px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 28px #0a141c33}
+.irises p{font-size:14px;line-height:1.35;white-space:nowrap}.irises p b{display:block;font-weight:600;font-size:16px}.irises p span{color:var(--mut)}
 .irises div{display:grid;grid-template-columns:repeat(6,46px)}
 .irises button{width:46px;height:46px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
 .irises button:focus-visible{outline-offset:-1px;border-radius:50%}
@@ -159,12 +159,17 @@ html:not(.js) .needs-js{display:none}
   /* headings, words and phones line up across the three */
   .three ul{row-gap:12px}.three li{display:grid;grid-row:span 3;grid-template-rows:subgrid}
 }
+@media (max-width:620px){
+  /* the words go under the swatches */
+  .irises{grid-template-columns:auto;justify-items:center;gap:10px;padding:0;background:none;box-shadow:none}
+  .irises div{order:-1;padding:7px 10px;border-radius:30px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 28px #0a141c33}
+  .irises p{white-space:normal;text-align:center}.irises p b{display:inline;font-size:inherit}
+}
 @media (max-width:560px){
   /* phones: one big phone, the next two just showing at the edges */
-  .hero{--s:clamp(280px,calc(100vh - 320px),520px);--p:min(calc((var(--s) - 40px)*.74 + 18px),76vw)}
-  @supports (height:1svh){.hero{--s:clamp(280px,calc(100svh - 320px),520px)}}
-  .hero h1{font-size:clamp(40px,12vw,52px)}
-  .irises{grid-template-columns:276px;width:296px;padding-inline:10px}.irises p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hero{--s:clamp(280px,calc(100vh - 340px),520px);--p:min(calc((var(--s) - 40px)*.74 + 18px),76vw)}
+  @supports (height:1svh){.hero{--s:clamp(280px,calc(100svh - 340px),520px)}}
+  .hero h1{font-size:clamp(40px,12vw,52px)}.hero .copy{padding-top:18px;gap:16px}
 }
 @media (max-width:400px){nav.site .links{gap:4px 13px;font-size:15px}.wordmark{font-size:19px;gap:7px}.wordmark img{width:28px;height:28px}}
 @media (max-width:374px){.wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wordmark img{width:34px;height:34px}}

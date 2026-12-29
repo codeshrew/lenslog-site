@@ -1,4 +1,4 @@
-/* LensLog site: the iris picker, the pair slider, the prescription table and the
+/* LensLog site: the example looks, the pair slider, the prescription table and the
    email address. The page reads fine without it. */
 {
 const $=i=>document.getElementById(i);
@@ -9,8 +9,9 @@ const addr=['lenslog','codeshrew.com'].join('@');
 for(const a of document.querySelectorAll('a[data-mail]')){a.href='mailto:'+addr;a.textContent=addr}
 
 if($('eye')){
-// name, file, iris, text and fill colors for light and dark, eyelid: the app's own presets.
-const IRIS=[['Blue','blue','#3A6B8A','#3A6B8A','#698FA6','#5D869F','#DBAD85'],['Hazel','hazel','#7D6233','#7D6233','#9C8864','#947E58','#D7BD96'],['Amber','amber','#9A5E1F','#9A5E1F','#B28555','#AC7B47','#EFE6D8'],['Green','green','#5B7245','#5B7245','#829472','#798B66','#825C43'],['Brown','brown','#6B4226','#6B4226','#A08674','#86644D','#A07E56'],['Dark brown','dark-brown','#4A2C1A','#4A2C1A','#9A897F','#6B5243','#604134']];
+// Example looks: eye, file, iris, text and fill colors for light and dark, eyelid, skin tone.
+// In the app the eye, skin and glasses colors are set one by one, to any color.
+const IRIS=[['Blue','blue','#3A6B8A','#3A6B8A','#698FA6','#5D869F','#DBAD85','medium-light'],['Hazel','hazel','#7D6233','#7D6233','#9C8864','#947E58','#D7BD96','medium-light'],['Amber','amber','#9A5E1F','#9A5E1F','#B28555','#AC7B47','#EFE6D8','cream'],['Green','green','#5B7245','#5B7245','#829472','#798B66','#825C43','tan'],['Brown','brown','#6B4226','#6B4226','#A08674','#86644D','#A07E56','medium'],['Dark brown','dark-brown','#4A2C1A','#4A2C1A','#9A897F','#6B5243','#604134','deep']];
 const dark=matchMedia('(prefers-color-scheme: dark)');
 let pick=0,day=5;
 
@@ -50,7 +51,7 @@ const eye=(cx,cy,S,o)=>{ // LensEye/EyeView.swift and EyeShapes.swift, step for 
   if(on)g+=`<g clip-path="url(#${a}k)">`+c(k,`fill="url(#${a}o)"`)+c(k*.96,`fill="none" stroke="#00C0E8" stroke-opacity=".3" stroke-width="${f(k*.06)}" filter="url(#${a}b4)"`)+c(k,`fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${f(k*.025)}"`)+`<ellipse cx="${f(hx+k*.525)}" cy="${f(hy+k*.31)}" rx="${f(k*.525)}" ry="${f(k*.31)}" fill="url(#${a}h)" filter="url(#${a}b5)"/></g>`;
   if(lids)g+=`<g clip-path="url(#${a}c)" fill="url(#${a}l)"><path d="M${f(cx-X)} ${cy}Q${cx} ${f(cu)} ${f(cx+X)} ${cy}V${f(cy-S)}H${f(cx-X)}Z"/><path d="M${f(cx-X)} ${cy}Q${cx} ${f(cl)} ${f(cx+X)} ${cy}V${f(cy+S)}H${f(cx-X)}Z"/></g>`;
   return g};
-$('irises').innerHTML=IRIS.map((c,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${c[0]}" data-i="${i}"><i style="--c:${c[2]}"></i></button>`).join('');
+$('irises').innerHTML=IRIS.map((c,i)=>`<button type="button" aria-pressed="${!i}" aria-label="${c[0]} eye, ${c[7]} skin" data-i="${i}"><i style="--c:${c[2]}"></i></button>`).join('');
 $('irises').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=+b.dataset.i;draw()}});
 $('day').addEventListener('input',e=>{day=+e.target.value;draw()});
 dark.addEventListener('change',draw);
