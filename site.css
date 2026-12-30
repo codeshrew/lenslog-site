@@ -145,6 +145,8 @@ html:not(.js) .needs-js{display:none}
 .prose h2{font-size:28px;margin:48px 0 12px}.prose h3{font-size:20px;margin:26px 0 8px}
 .prose p{margin:0 0 14px;max-width:68ch}.prose ul,.prose ol{margin:0 0 16px 1.2em}.prose li{margin-bottom:7px}
 .prose .card{border-top:1px solid var(--line);padding-top:22px;margin:26px 0 38px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px clamp(18px,4vw,34px);margin:0 0 30px;padding:20px 0;border-block:1px solid var(--line)}.facts dt{color:var(--mut)}.facts dd{font-weight:500;overflow-wrap:anywhere}
+@media (max-width:360px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd+dt{margin-top:12px}}
 .prose .big{font-size:21px;font-weight:600;overflow-wrap:anywhere}
 
 @media (max-width:860px){
