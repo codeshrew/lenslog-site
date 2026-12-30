@@ -28,6 +28,11 @@ only, resized to 640 px wide. The originals are in the app repo: `today-blue`,
 other seven from `docs/marketing/screenshots/website/`. They share one date (December 24,
 Day 5 of 14), and the words on the page match it, so retake them as a set.
 
+## Visit counts
+
+Every page loads Umami's script to count visits. It has no cookies and only runs on the
+live domain. The privacy policy says what it records, so change both together.
+
 ## License
 
 Not open source — see [LICENSE](LICENSE). Third-party fonts are
