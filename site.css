@@ -157,7 +157,7 @@ html:not(.js) .needs-js{display:none}
   .pair .eye{width:min(78%,320px)}.pair .wrap{gap:24px}
   .now{min-height:112px}
   .days{gap:2px}.days i{height:22px;border-radius:4px}
-  .split .txt{padding-bottom:0}.keep .phone{order:0}
+  .split .txt{padding-bottom:0}.keep .phone{order:1}
   .three li{border-top:1px solid var(--line);padding-top:26px}.three li:first-child{border:0;padding-top:0}
   .phone.cut{--w:310px;--cut:640/820}.three .phone.cut{--cut:640/760}
   .priv .wrap{align-items:start}
