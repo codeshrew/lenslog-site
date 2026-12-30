@@ -84,6 +84,11 @@ location to center the search. Once you allow it, the app looks up your
 location each time you open that search. Never requested at launch; the app
 works fully if you decline; your location is not stored by us or transmitted
 to us. Maps are provided by Apple (MapKit) under Apple’s terms.</li>
+<li><strong>Age range (only where a law requires it)</strong> — in some places,
+such as Texas and California, apps have to ask Apple for your age range. Where
+that applies to you, LensLog asks once. Apple gives a range, never your
+birthday, and LensLog doesn’t keep it or send it to anyone. This is new in
+version 1.0. Earlier beta builds don’t ask.</li>
 <li><strong>Tip jar (optional in-app purchase)</strong> — processed
 entirely by Apple. We never see your payment details; we receive only
 Apple’s standard aggregate sales reporting, which does not identify
@@ -134,8 +139,12 @@ address and message and use them only to respond and send the invite. The
 app’s <strong>“Report a problem”</strong> button opens a pre-filled draft in
 <em>your</em> mail app that you review and send yourself. It includes basic
 technical details: the app version, device model, iOS version, language and
-region, time zone, whether Low Power Mode is on, when iCloud last synced, and
-recent iCloud sync errors. It includes none of the lens or prescription
+region, time zone, whether Low Power Mode is on, which iCloud database the app
+uses, when iCloud last synced, and recent iCloud sync errors. Version 1.0 adds
+whether notifications are allowed and how many reminders are waiting, when the
+newest backups were made, whether you’re signed in to iCloud, and recent
+problems with saving and backups. Earlier beta builds leave those out. It
+includes none of the lens or prescription
 information you’ve entered, and it reaches us only if you choose to send it.
 Ask and we’ll delete the thread. TestFlight (beta installs, feedback, and
 crash reports you choose to send) is operated by Apple under Apple’s terms.
